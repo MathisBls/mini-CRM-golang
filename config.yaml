@@ -1,0 +1,5 @@
+storer:
+  type: json
+  json:
+    filepath: contacts.json
+

@@ -1,7 +1,7 @@
 package domain
 
 type Contact struct {
-	ID    int
-	Nom   string
-	Email string
+	ID    int    `gorm:"primaryKey;autoIncrement"`
+	Nom   string `gorm:"size:255;not null"`
+	Email string `gorm:"size:255;not null"`
 }

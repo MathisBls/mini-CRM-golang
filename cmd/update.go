@@ -28,16 +28,21 @@ var updateCmd = &cobra.Command{
 		storerType := GetStorerType()
 
 		switch storerType {
-		case "json":
-			jsonStore, err := store.NewJSONStore(GetJSONFilePath())
-			if err != nil {
-				fmt.Fprintf(os.Stderr, "Erreur lors de l'initialisation du JSONStore: %v\n", err)
-				os.Exit(1)
-			}
-			storer = jsonStore
-		default:
-			storer = store.New()
-		}
+        case "json":
+        	jsonStore, err := store.NewJSONStore(GetJSONFilePath())
+        	if err != nil {
+        		fmt.Fprintf(os.Stderr, "Erreur JSONStore: %v\n", err)
+        		os.Exit(1)
+        	}
+        	storer = jsonStore
+
+        case "gorm":
+        	storer = store.NewGORM(GetSQLitePath())
+
+        default:
+        	storer = store.New()
+        }
+
 
 		h := handler.New(storer)
 

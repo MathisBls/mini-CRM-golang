@@ -63,3 +63,12 @@ func GetJSONFilePath() string {
 	return filepath
 }
 
+func GetSQLitePath() string {
+	path := viper.GetString("storer.gorm.filepath")
+	if path == "" {
+		return "crm.db"
+	}
+	return path
+}
+
+

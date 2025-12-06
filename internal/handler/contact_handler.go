@@ -4,7 +4,6 @@ import (
 	"bufio"
 	"fmt"
 	"os"
-	"strconv"
 	"strings"
 	"tp1/internal/domain"
 )
@@ -62,58 +61,33 @@ func (h *Handler) ListerContacts() {
 	}
 }
 
-func SupprimerContact() {
-	reader := bufio.NewReader(os.Stdin)
-	fmt.Print("ID du contact à supprimer : ")
-	idStr, _ := reader.ReadString('\n')
-	idStr = strings.TrimSpace(idStr)
-	id, err := strconv.Atoi(idStr)
-	if err != nil {
-		fmt.Println("Erreur : l'ID doit être un nombre.")
-		return
-	}
-
-	ok := store.Supprimer(id)
+func (h *Handler) SupprimerContact(id int) bool {
+	ok := h.storer.Supprimer(id)
 	if ok {
 		fmt.Println("Contact supprimé avec succès.")
 	} else {
 		fmt.Println("Aucun contact trouvé avec cet ID.")
 	}
+	return ok
 }
 
-func ModifierContact() {
-	reader := bufio.NewReader(os.Stdin)
-	fmt.Print("ID du contact à modifier : ")
-	idStr, _ := reader.ReadString('\n')
-	idStr = strings.TrimSpace(idStr)
-	id, err := strconv.Atoi(idStr)
-	if err != nil {
-		fmt.Println("Erreur : l'ID doit être un nombre.")
-		return
-	}
-
-	fmt.Print("Nouveau nom (laisser vide pour ne pas changer) : ")
-	nom, _ := reader.ReadString('\n')
-	nom = strings.TrimSpace(nom)
-
-	fmt.Print("Nouvel email (laisser vide pour ne pas changer) : ")
-	email, _ := reader.ReadString('\n')
-	email = strings.TrimSpace(email)
-
-	ok := store.Modifier(id, nom, email)
+func (h *Handler) ModifierContact(id int, nom string, email string) bool {
+	ok := h.storer.Modifier(id, nom, email)
 	if ok {
 		fmt.Println("Contact modifié avec succès.")
 	} else {
 		fmt.Println("Aucun contact trouvé avec cet ID.")
 	}
+	return ok
 }
 
-func AjouterContactViaFlags(id int, nom string, email string) {
-	contact := domain.Contact{
+func (h *Handler) AjouterContactViaFlags(nom string, email string) {
+	id := h.storer.ProchainID()
+	contact := &domain.Contact{
 		ID:    id,
 		Nom:   nom,
 		Email: email,
 	}
-	store.Ajouter(contact)
+	h.storer.Ajouter(contact)
 	fmt.Printf("Contact ajouté via flags : ID=%d, Nom=%s, Email=%s\n", id, nom, email)
 }

@@ -1,0 +1,20 @@
+# Configuration du gestionnaire de contacts CRM
+# Le type de storer peut être : "memory", "json", ou "gorm"
+
+storer:
+  # Type de stockage à utiliser
+  # Options disponibles :
+  #   - "memory" : Stockage en mémoire (éphémère, perdu au redémarrage)
+  #   - "json"   : Stockage dans un fichier JSON
+  #   - "gorm"   : Stockage dans une base de données SQLite via GORM
+  type: gorm
+
+  # Configuration pour le stockage JSON
+  json:
+    # Chemin vers le fichier JSON de stockage
+    filepath: contacts.json
+
+  # Configuration pour le stockage GORM/SQLite
+  gorm:
+    # Chemin vers le fichier de base de données SQLite
+    filepath: crm.db

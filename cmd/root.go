@@ -6,6 +6,8 @@ import (
 
 	"github.com/spf13/cobra"
 	"github.com/spf13/viper"
+	"tp1/internal/domain"
+	"tp1/internal/store"
 )
 
 var cfgFile string
@@ -71,4 +73,25 @@ func GetSQLitePath() string {
 	return path
 }
 
+func NewStorer() domain.Storer {
+	storerType := GetStorerType()
+
+	switch storerType {
+	case "json":
+		jsonStore, err := store.NewJSONStore(GetJSONFilePath())
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "Erreur lors de la création du JSONStore: %v\n", err)
+			os.Exit(1)
+		}
+		return jsonStore
+
+	case "gorm":
+		return store.NewGORM(GetSQLitePath())
+
+	case "memory":
+		fallthrough
+	default:
+		return store.New()
+	}
+}
 

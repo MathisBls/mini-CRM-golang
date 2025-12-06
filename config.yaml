@@ -1,4 +1,6 @@
 storer:
   type: gorm
+  json:
+    filepath: contacts.json
   gorm:
     filepath: crm.db

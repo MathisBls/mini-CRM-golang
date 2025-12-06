@@ -1,0 +1,10 @@
+{
+  "contacts": {
+    "1": {
+      "ID": 1,
+      "Nom": "Test JSON",
+      "Email": "test.json@example.com"
+    }
+  },
+  "prochain_id": 2
+}

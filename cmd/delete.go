@@ -8,9 +8,7 @@ import (
 	"strings"
 
 	"github.com/spf13/cobra"
-	"tp1/internal/domain"
 	"tp1/internal/handler"
-	"tp1/internal/store"
 )
 
 var deleteIDFlag int
@@ -20,26 +18,7 @@ var deleteCmd = &cobra.Command{
 	Short: "Supprimer un contact",
 	Long:  "Supprime un contact par son ID. Mode interactif si l'ID n'est pas fourni via flag.",
 	Run: func(cmd *cobra.Command, args []string) {
-		var storer domain.Storer
-		storerType := GetStorerType()
-
-		switch storerType {
-        case "json":
-        	jsonStore, err := store.NewJSONStore(GetJSONFilePath())
-        	if err != nil {
-        		fmt.Fprintf(os.Stderr, "Erreur JSONStore: %v\n", err)
-        		os.Exit(1)
-        	}
-        	storer = jsonStore
-
-        case "gorm":
-        	storer = store.NewGORM(GetSQLitePath())
-
-        default:
-        	storer = store.New()
-        }
-
-
+		storer := NewStorer()
 		h := handler.New(storer)
 
 		var id int
